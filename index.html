@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto Abril: El Limón y el Gato Panzón</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (cozy rounded display) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF5',
+            butter: '#FFF6D6',
+            lemon: {
+              DEFAULT: '#F7D046',
+              light: '#FCE68A',
+              dark: '#D9A71A',
+            },
+            leaf: {
+              DEFAULT: '#5C9E64',
+              light: '#82BD89',
+              dark: '#417347',
+            },
+            terra: {
+              DEFAULT: '#F29E74',
+              light: '#F8C4A9',
+              dark: '#D17447',
+            },
+            cocoa: {
+              DEFAULT: '#3D2E28',
+              soft: '#6B564D',
+              muted: '#947E75',
+            }
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'sans-serif'],
+            body: ['"Nunito"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF5;
+      color: #3D2E28;
+      font-family: 'Nunito', sans-serif;
+      background-image:
+        radial-gradient(#F7D04633 1.5px, transparent 1.5px),
+        radial-gradient(#5C9E641A 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Cozy retro sticker card shadow */
+    .sticker-card {
+      box-shadow: 0 6px 0 #E8DCC0;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .sticker-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 #E0CFA8;
+    }
+    .sticker-card:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 #E0CFA8;
+    }
+
+    .sticker-btn {
+      box-shadow: 0 4px 0 rgba(61, 46, 40, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sticker-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(61, 46, 40, 0.2);
+    }
+    .sticker-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(61, 46, 40, 0.2);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .float-slow-delay {
+      animation: floatSlow 4.8s ease-in-out infinite reverse;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #FFF6D6; }
+    ::-webkit-scrollbar-thumb { background: #D9A71A; border-radius: 999px; border: 2px solid #FFF6D6; }
+    ::-webkit-scrollbar-thumb:hover { background: #5C9E64; }
+  </style>
+</head>
+<body class="antialiased selection:bg-lemon selection:text-cocoa">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Top Bar -->
+    <nav class="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b-2 border-dashed border-lemon/70">
+      <div class="flex items-center gap-2 text-sm font-bold text-leaf-dark bg-leaf/10 border border-leaf/30 px-3.5 py-1.5 rounded-full">
+        <span>🍋</span>
+        <span>Canadá</span>
+        <span class="text-terra">❤</span>
+        <span>Venezuela</span>
+        <span>🐱</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Admin Preview Toggle -->
+      </div>
+    </nav>
+
+    <!-- Hero Section with Cute Lemon & Chubby Cat SVGs -->
+    <header class="text-center mb-10 sm:mb-12 relative">
+      <div class="flex items-center justify-center gap-4 sm:gap-10 mb-4">
+        <!-- Cute Smiling Lemon SVG -->
+        <div class="float-slow w-20 h-20 sm:w-24 sm:h-24 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Leaf -->
+            <path d="M72 28C76 12 96 10 100 18C98 30 82 34 72 28Z" fill="#5C9E64" stroke="#3D2E28" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M74 26L92 18" stroke="#3D2E28" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Stem -->
+            <path d="M62 28C62 20 66 15 70 13" stroke="#3D2E28" stroke-width="4" stroke-linecap="round"/>
+            <!-- Lemon Body -->
+            <path d="M22 60C22 36 42 26 62 26C82 26 102 36 102 60C102 84 82 96 62 96C42 96 22 84 22 60Z" fill="#F7D046" stroke="#3D2E28" stroke-width="4.5"/>
+            <!-- Lemon Tips -->
+            <ellipse cx="18" cy="60" rx="6" ry="9" fill="#F7D046" stroke="#3D2E28" stroke-width="4.5"/>
+            <ellipse cx="106" cy="60" rx="6" ry="9" fill="#F7D046" stroke="#3D2E28" stroke-width="4.5"/>
+            <!-- Shine -->
+            <path d="M38 42C44 37 53 35 60 35" stroke="#FFFDF5" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+            <!-- Cheeks -->
+            <ellipse cx="42" cy="68" rx="6" ry="4" fill="#F29E74" opacity="0.85"/>
+            <ellipse cx="82" cy="68" rx="6" ry="4" fill="#F29E74" opacity="0.85"/>
+            <!-- Cute Eyes -->
+            <circle cx="48" cy="58" r="4.5" fill="#3D2E28"/>
+            <circle cx="76" cy="58" r="4.5" fill="#3D2E28"/>
+            <circle cx="49.5" cy="56.5" r="1.5" fill="#FFFDF5"/>
+            <circle cx="77.5" cy="56.5" r="1.5" fill="#FFFDF5"/>
+            <!-- Happy Smile -->
+            <path d="M55 66C57.5 70.5 66.5 70.5 69 66" stroke="#3D2E28" stroke-width="3.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Heart badge between them -->
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-terra/25 border-2 border-terra flex items-center justify-center text-xl sm:text-2xl shadow-sm">
+          💛
+        </div>
+
+        <!-- Cute Chubby Cat SVG -->
+        <div class="float-slow-delay w-20 h-20 sm:w-24 sm:h-24 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tail -->
+            <path d="M96 86C110 82 114 68 106 60" stroke="#F48C36" stroke-width="11" stroke-linecap="round"/>
+            <path d="M96 86C110 82 114 68 106 60" stroke="#3D2E28" stroke-width="4" stroke-linecap="round"/>
+            <!-- Ears -->
+            <path d="M30 44L24 20L46 32" fill="#F48C36" stroke="#3D2E28" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M90 44L96 20L74 32" fill="#F48C36" stroke="#3D2E28" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- Inner ears -->
+            <path d="M32 39L28 26L41 33" fill="#FFD1A8"/>
+            <path d="M88 39L92 26L79 33" fill="#FFD1A8"/>
+            <!-- Chubby Round Body (Warm Orange/Ginger Fur) -->
+            <ellipse cx="60" cy="68" rx="40" ry="34" fill="#F69E4E" stroke="#3D2E28" stroke-width="4.5"/>
+            <!-- Side Tabby Stripes -->
+            <path d="M26 60L35 62" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M24 70L34 70" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M94 60L85 62" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M96 70L86 70" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Big Chubby Belly (Soft Lighter Cream-Peach) -->
+            <ellipse cx="60" cy="80" rx="25" ry="18" fill="#FFE8CC"/>
+            <!-- Cute stripes on forehead -->
+            <path d="M54 36L54 44" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M60 35L60 45" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M66 36L66 44" stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Cheeks -->
+            <ellipse cx="38" cy="60" rx="6" ry="3.8" fill="#F27A6E" opacity="0.75"/>
+            <ellipse cx="82" cy="60" rx="6" ry="3.8" fill="#F27A6E" opacity="0.75"/>
+            <!-- Happy Eyes -->
+            <circle cx="46" cy="52" r="4.2" fill="#3D2E28"/>
+            <circle cx="74" cy="52" r="4.2" fill="#3D2E28"/>
+            <circle cx="47.3" cy="50.7" r="1.4" fill="#FFFDF5"/>
+            <circle cx="75.3" cy="50.7" r="1.4" fill="#FFFDF5"/>
+            <!-- Cat Mouth :3 -->
+            <path d="M54 58C56 61 59 61 60 58C61 61 64 61 66 58" stroke="#3D2E28" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Little Whiskers -->
+            <path d="M22 56L33 58M21 63L32 62M98 56L87 58M99 63L88 62" stroke="#3D2E28" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Tiny Paws -->
+            <ellipse cx="42" cy="98" rx="9" ry="5.5" fill="#FFE8CC" stroke="#3D2E28" stroke-width="4"/>
+            <ellipse cx="78" cy="98" rx="9" ry="5.5" fill="#FFE8CC" stroke="#3D2E28" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="inline-block px-4 py-1 rounded-full bg-lemon/35 text-cocoa font-bold text-xs tracking-widest uppercase mb-3">
+        Calendario de Adviento a Distancia
+      </p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-cocoa tracking-tight mb-3">
+        El Limón &amp; El Gato Panzón
+      </h1>
+      <p class="font-display text-lg sm:text-2xl text-leaf-dark font-semibold mb-2">
+        Cuenta Regresiva hacia Abril 2027
+      </p>
+      <p class="text-sm sm:text-base text-cocoa-soft max-w-2xl mx-auto">
+        10 cajitas llenas de cariño, vales, retos y mimos preparadas por el <strong>Gato Panzón</strong> para su <strong>Limón</strong> favorito, mientras acortamos los kilómetros hasta nuestro reencuentro.
+      </p>
+
+      <!-- Live Countdown Box -->
+      <div class="mt-8 inline-block w-full max-w-2xl bg-butter border-[3px] border-cocoa rounded-3xl p-5 sm:p-6 shadow-[0_8px_0_#3D2E281F]">
+        <div class="text-xs sm:text-sm font-extrabold tracking-widest text-cocoa-soft uppercase mb-3">
+          ✨ Faltan exactamente para el 2 de Abril de 2027 ✨
+        </div>
+        <div class="grid grid-cols-4 gap-2 sm:gap-4">
+          <div class="bg-white border-2 border-lemon-dark/50 rounded-2xl py-3 px-1">
+            <div id="cdDays" class="font-display text-3xl sm:text-5xl font-bold text-cocoa leading-none">000</div>
+            <div class="text-[10px] sm:text-xs font-bold text-leaf-dark mt-1 uppercase tracking-wider">Días</div>
+          </div>
+          <div class="bg-white border-2 border-lemon-dark/50 rounded-2xl py-3 px-1">
+            <div id="cdHours" class="font-display text-3xl sm:text-5xl font-bold text-cocoa leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-bold text-leaf-dark mt-1 uppercase tracking-wider">Horas</div>
+          </div>
+          <div class="bg-white border-2 border-lemon-dark/50 rounded-2xl py-3 px-1">
+            <div id="cdMinutes" class="font-display text-3xl sm:text-5xl font-bold text-cocoa leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-bold text-leaf-dark mt-1 uppercase tracking-wider">Min</div>
+          </div>
+          <div class="bg-white border-2 border-lemon-dark/50 rounded-2xl py-3 px-1">
+            <div id="cdSeconds" class="font-display text-3xl sm:text-5xl font-bold text-terra-dark leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-bold text-leaf-dark mt-1 uppercase tracking-wider">Seg</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="max-w-4xl mx-auto mb-8">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-cocoa-soft mb-2">
+        <span>🐾 Camino hacia nuestro abrazo en abril</span>
+        <span id="progressText" class="text-leaf-dark">0 / 10 sorpresas abiertas</span>
+      </div>
+      <div class="w-full h-3.5 rounded-full bg-butter border-2 border-cocoa/15 overflow-hidden p-0.5">
+        <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-lemon via-terra to-leaf transition-all duration-500" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- 10 Capsules Grid -->
+    <main id="capsuleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-14">
+      <!-- Dynamically populated by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center border-t-2 border-dashed border-lemon/70 pt-6 pb-8 text-xs sm:text-sm text-cocoa-soft space-y-1.5">
+      <p class="font-display font-semibold text-cocoa">Hecho con mucho amor por el Gato Panzón para su Limón 🍋💛🐱</p>
+      <p class="text-xs text-cocoa-muted">Guarda este enlace y vuelve en cada fecha especial.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification (Never uses alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-3 rounded-2xl bg-cocoa text-cream text-xs sm:text-sm font-bold shadow-xl border-2 border-lemon max-w-[92vw] text-center"
+  ></div>
+
+  <!-- Capsule Modal -->
+  <div
+    id="modalOverlay"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/55 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-pop relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-cream border-[3px] border-cocoa shadow-[0_14px_0_rgba(61,46,40,0.22)] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 bg-butter border-b-2 border-cocoa/15">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalEmoji" class="text-lg">🍋</span>
+            <span id="modalBadge" class="px-2.5 py-0.5 rounded-full bg-leaf text-white text-[11px] font-bold uppercase tracking-wider">NAVIDAD</span>
+            <span id="modalDate" class="text-xs font-bold text-cocoa-soft">25 de diciembre de 2026</span>
+          </div>
+          <h2 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-cocoa">Título</h2>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white border-2 border-cocoa/20 text-cocoa hover:bg-terra hover:text-white hover:border-terra-dark font-bold flex items-center justify-center transition-colors cursor-pointer shrink-0"
+          aria-label="Cerrar ventana"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body (View Mode) -->
+      <div id="modalViewBody" class="px-5 sm:px-6 py-5 overflow-y-auto text-sm sm:text-base leading-relaxed text-cocoa space-y-4">
+        <!-- Dynamic Content -->
+      </div>
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-3.5 bg-butter/70 border-t-2 border-cocoa/10 flex flex-wrap items-center justify-between gap-2">
+        <span id="modalFooterHint" class="text-xs font-bold text-cocoa-muted">🍋 + 🐱 = Abril 2027</span>
+        <button
+          id="closeModalFooterBtn"
+          type="button"
+          class="sticker-btn px-4 py-2 rounded-xl bg-cocoa text-cream font-bold text-xs hover:bg-cocoa-soft cursor-pointer"
+        >
+          Cerrar cajita
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DEFAULT DATA (10 Cozy Capsules - Zero Spoilers!)
+    // =========================================================
+    const STORAGE_KEY = "proyecto_abril_limon_gato_v3_readonly";
+    const CHECKLIST_KEY = "proyecto_abril_checklist_v1";
+    const TARGET_DATE = new Date("2027-04-02T00:00:00-04:00").getTime();
+
+    const DEFAULT_CAPSULES = [
+            {
+                  "id": 1,
+                  "unlockDate": "2026-12-25",
+                  "tag": "Navidad",
+                  "emoji": "🎄",
+                  "accent": "leaf",
+                  "title": "Bienvenido al Calendario",
+                  "summary": "Carta de apertura de Navidad",
+                  "type": "standard",
+                  "message": "¡Feliz Navidad, Lemon! 🍋
+
+El día de hoy se ha desbloqeado un mensaje que he reescrito como trochocientas veces, pero... en esta fecha espero que puedas disfrutarlo mucho con tus seres queridos, sabes que no estoy acostumbrada a expresar muchas cosas con palabras, pero gracias por formar parte de este 25 de diciembre como una de mis personas favoritas. 
+
+Gracias por el primer paso que das cuando no puedo moverme y la forma en la que a veces intentas sostenerme, por supuesto tengo también que señalar que no todos han sido momentos fáciles. También hubieron muchos días de incertidumbre donde me dejé vencer por mis miedos, posiblemente habrán días así siempre; sean por mis propios temores o por la fluctuación de mis hormonas en mi ciclo, para esos días espero que tengas la paciencia para no molestarte con la Castiel del futuro. 
+
+Me gustaría permanecer en muchos otros diciembres contigo, o tú conmigo, o juntos, que gay sonó eso.
+
+En fin, el Gato Panzón de Castiel preparó este pequeño rincón con mucha ayuda de la IA (tú enemigo Geminis) y cariño para ti.
+
+Hay diez sorpresas (o no tan sorpresas) hechas, si quieres saber qué es no olvides guardar este enlace y volver, a veces podría dejar pistas o notas de la siguiente fecha."
+            },
+            {
+                  "id": 2,
+                  "unlockDate": "2027-01-02",
+                  "tag": "Mesario",
+                  "emoji": "📺",
+                  "accent": "terra",
+                  "title": "Cita de Mesario: Maratón de Steins Gate",
+                  "summary": "Invitación para verlo juntos por primera vez",
+                  "type": "voucher",
+                  "voucherLabel": "★ VALE ESPECIAL DE MESARIO #01",
+                  "voucherTitle": "Maratón de Steins;Gate en Llamada",
+                  "message": "¡Feliz noveno mes, Lemon! 🐱💛
+
+Bueno, esto no es para nada una sorpresa, pero no importa, te dije que puede que no sea una sorpresa, ejem. Como sé que te encanta Stain Gate, he decidido tomar el atrevimiento de incluirlo en este pequeño espacio para nosotros. No sé si alguna vez has considerados las otras ocasiones en las que vimos películas como citas (yo no ya que jamás se planteó la palabra, para hablar con honestidad), pero hagamos de cuenta que esta vez sí lo es. A veces puedo ser tan romántica, omg, Shakespeare estaría envidioso de mí.
+
+Como mi internet es una kk, no me queda de otra que tener los capítulos ya descargados en vez de verlo en transmisión contigo, espero eso no sea un problema para tí. 
+
+Ya que estoy libre en todo el día, solo dime la hora en la que desees comenzar el maratón, solo no olvides que un gato panzón feliz es un gato panzón que ha dormido lo suficiente (No en la mañana o saco mi 🔪)."
+            },
+            {
+                  "id": 3,
+                  "unlockDate": "2027-01-08",
+                  "tag": "Quincenal",
+                  "emoji": "🎬",
+                  "accent": "lemon",
+                  "title": "Noche de Películas a Tu Elección",
+                  "summary": "Vale para ver la película que elijas en llamada",
+                  "type": "voucher",
+                  "voucherLabel": "★ VALE CANJEABLE #02",
+                  "voucherTitle": "Noche de Películas a Tu Elección",
+                  "message": "Hoy el control remoto es completamente tuyo. 🎬
+
+Este cupón es válido por una noche de películas elegida por el Limón, del género que tú quieras. Prometo que el Gato Panzón se acomoda con lo que decidas.
+
+Canjeable cualquier fin de semana con videollamada abierta."
+            },
+            {
+                  "id": 4,
+                  "unlockDate": "2027-01-22",
+                  "tag": "Quincenal",
+                  "emoji": "🎮",
+                  "accent": "leaf",
+                  "title": "Reto Gamer",
+                  "summary": "Partida/raid con premio o castigo",
+                  "type": "standard",
+                  "message": "¡Hora de un duelo a cuchillazos! ⚔️
+
+Hola, Lemon 🍋, ¿Listo para perder un riñón?
+
+Este día aceptaré jugar cualquier cosa que desees; sea ajedrez, damas, póker, parchís, alguna raid de Anigame, etc. El ganador podrá pedirle a la otra persona algo o darle un pequeño castigo.
+
+Espero que estes preparado para perder, con cariño, tu filete. 🩵"
+            },
+            {
+                  "id": 5,
+                  "unlockDate": "2027-02-02",
+                  "tag": "Mesario",
+                  "emoji": "🎵",
+                  "accent": "terra",
+                  "title": "Un pequeño espacio musical",
+                  "summary": "Mesario + canción especial dedicada",
+                  "type": "song",
+                  "songTitle": "Lemon & Castiel",
+                  "songUrl": "https://www.youtube.com/",
+                  "message": "¡Feliz décimo mes, Lemon 🍋!
+
+He estado pensando un poco y me gustaría tener un espacio con mis canciones favoritas junto a las tuyas, pueden ser canciones que te gusten mucho, que te recuerden a mí o nuestra relación.
+
+"
+            },
+            {
+                  "id": 6,
+                  "unlockDate": "2027-02-05",
+                  "tag": "Quincenal",
+                  "emoji": "🔐",
+                  "accent": "lemon",
+                  "title": "Acertijo Secreto",
+                  "summary": "Descubre la clave para leer la nota oculta",
+                  "type": "riddle",
+                  "message": "¿Qué comes que adivinas? 🍋🐱
+
+Me esforcé muchísimo en hacer el acertijo más díficil del mundo, supongo que no se puede evitar, por haber descubierto la palabra tendré que decirlo...
+
+(Guarda este secreto: yo también quiero verte pronto)."
+            },
+            {
+                  "id": 7,
+                  "unlockDate": "2027-02-19",
+                  "tag": "Quincenal",
+                  "emoji": "🌙",
+                  "accent": "terra",
+                  "title": "Vale de Llamada a Distancia",
+                  "summary": "Llamada larga nocturna sin reloj",
+                  "type": "voucher",
+                  "voucherLabel": "★ VALE CANJEABLE #03",
+                  "voucherTitle": "Llamada Nocturna Sin Límite de Tiempo",
+                  "message": "Válido por una noche, una llamada donde podamos chismear como viejas del trabajo, la familia o los amigos, tal vez ser un poco cursis y dormir con el micrófono activo.
+
+P.D: Tal vez me escuches finalmente decir ''No, no le echen mayonesa a la pizza''."
+            },
+            {
+                  "id": 8,
+                  "unlockDate": "2027-03-02",
+                  "tag": "Mesario",
+                  "emoji": "📅",
+                  "accent": "leaf",
+                  "title": "Cuenta Regresiva: Último Mes",
+                  "summary": "¡Solo falta un mes para vernos!",
+                  "type": "standard",
+                  "message": "¡FELIZ MESARIO, MI AMOR! 🎉
+
+¿Puedes creer que ya solo falta UN MES para el 2 de abril? Todo lo que hemos esperado, cada llamada de madrugada y cada día contando el calendario nos trajeron hasta aquí.
+
+Ya casi cambia el reloj para siempre: muy pronto dejarás de ver al Gato Panzón por pantalla para abrazarlo de verdad. ¡Aguanta un poquito más, Limón!"
+            },
+            {
+                  "id": 9,
+                  "unlockDate": "2027-03-19",
+                  "tag": "Quincenal",
+                  "emoji": "✅",
+                  "accent": "lemon",
+                  "title": "Checklist de Abril",
+                  "summary": "Lista interactiva de planes en persona",
+                  "type": "checklist",
+                  "message": "Marca las cosas que vamos a hacer juntos apenas nos veamos en abril (¡puedes marcarlas o agregar nuevas ideas!)."
+            },
+            {
+                  "id": 10,
+                  "unlockDate": "2027-04-02",
+                  "tag": "Gran Cierre",
+                  "emoji": "💛",
+                  "accent": "terra",
+                  "title": "¡Llegó Abril!",
+                  "summary": "El reencuentro del Limón y el Gato Panzón",
+                  "type": "finale",
+                  "message": "¡LO LOGRAMOS, MI AMOR! ¡BIENVENIDO A ABRIL! 🍋❤🐱
+
+Se acabó la cuenta regresiva. Atrás quedaron las zonas horarias, el invierno canadiense y las despedidas por videollamada.
+
+Feliz mesario y feliz reencuentro. A partir de hoy el único plan es disfrutar cada segundo juntos en persona. Te amo con todo mi corazón."
+            }
+      ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: "c1", text: "El primer abrazo eterno apenas nos veamos", done: false },
+      { id: "c2", text: "Ver una película elegida por ti abrazados en persona", done: false },
+      { id: "c3", text: "Ir a comer juntos tu comida favorita", done: false },
+      { id: "c4", text: "Tomarnos nuestra primera foto real de abril", done: false },
+      { id: "c5", text: "Una tarde de flojera y mimos sin reloj", done: false }
+    ];
+
+    // =========================================================
+    // 2. STATE & STORAGE HELPERS
+    // =========================================================
+    let activeCapsuleId = null;
+
+    function loadCapsules() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_CAPSULES.length) {
+            return parsed;
+          }
+        }
+      } catch (e) { /* fallback to defaults */ }
+      return JSON.parse(JSON.stringify(DEFAULT_CAPSULES));
+    }
+
+    function saveCapsules() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(capsules));
+      } catch (e) {
+        showToast("No se pudo guardar en el almacenamiento local.");
+      }
+    }
+
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { /* ignore */ }
+      return JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+    }
+
+    function saveChecklist(list) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(list));
+      } catch (e) { /* ignore */ }
+    }
+
+    let capsules = loadCapsules();
+
+    // Format YYYY-MM-DD to Spanish readable date
+    function formatDateEs(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      return `${String(d).padStart(2, "0")} ${months[(m || 1) - 1]} ${y}`;
+    }
+
+    function formatLongDateEs(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      return `${d} de ${months[(m || 1) - 1]} de ${y}`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatParagraphs(text) {
+      return escapeHtml(text)
+        .split(/\n+/)
+        .filter((line) => line.trim() !== "")
+        .map((line) => `<p>${line}</p>`)
+        .join("");
+    }
+
+    function isUnlocked(cap) {
+      // Solo lectura: bloqueo por fecha siempre activo
+      const unlockTime = new Date(`${cap.unlockDate}T00:00:00-04:00`).getTime();
+      return Date.now() >= unlockTime;
+    }
+
+    // Toast helper
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3200);
+    }
+
+    // =========================================================
+    // 3. COUNTDOWN
+    // =========================================================
+    function updateCountdown() {
+      const diff = TARGET_DATE - Date.now();
+      const dEl = document.getElementById("cdDays");
+      const hEl = document.getElementById("cdHours");
+      const mEl = document.getElementById("cdMinutes");
+      const sEl = document.getElementById("cdSeconds");
+
+      if (diff <= 0) {
+        dEl.textContent = "000";
+        hEl.textContent = "00";
+        mEl.textContent = "00";
+        sEl.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      dEl.textContent = String(days).padStart(3, "0");
+      hEl.textContent = String(hours).padStart(2, "0");
+      mEl.textContent = String(mins).padStart(2, "0");
+      sEl.textContent = String(secs).padStart(2, "0");
+    }
+
+    // =========================================================
+    // 4. RENDER GRID
+    // =========================================================
+    const capsuleGrid = document.getElementById("capsuleGrid");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    function getAccentClasses(accent, unlocked) {
+      if (!unlocked) return { border: "border-cocoa/15", bg: "bg-[#F7F2E4]", badge: "bg-cocoa/10 text-cocoa-muted" };
+      if (accent === "leaf") return { border: "border-leaf", bg: "bg-white", badge: "bg-leaf text-white" };
+      if (accent === "terra") return { border: "border-terra-dark", bg: "bg-white", badge: "bg-terra text-white" };
+      return { border: "border-lemon-dark", bg: "bg-white", badge: "bg-lemon text-cocoa" };
+    }
+
+    function renderGrid() {
+      capsuleGrid.innerHTML = "";
+      let unlockedCount = 0;
+
+      capsules.forEach((cap) => {
+        const unlocked = isUnlocked(cap);
+        if (unlocked) unlockedCount++;
+        const st = getAccentClasses(cap.accent, unlocked);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sticker-card text-left rounded-3xl p-4 sm:p-5 border-[2.5px] ${st.border} ${st.bg} flex flex-col justify-between min-h-[180px] cursor-pointer`;
+
+        btn.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-9 h-9 rounded-2xl bg-butter border border-cocoa/10 flex items-center justify-center text-lg">
+                ${unlocked ? cap.emoji : "🔒"}
+              </span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${st.badge}">
+                ${escapeHtml(cap.tag)}
+              </span>
+            </div>
+
+            <div class="font-display text-base sm:text-lg font-bold leading-snug mb-1 ${unlocked ? "text-cocoa" : "text-cocoa-soft"}">
+              ${unlocked ? escapeHtml(cap.title) : `Sorpresa #${cap.id}`}
+            </div>
+            <p class="text-xs ${unlocked ? "text-cocoa-soft" : "text-cocoa-muted"}">
+              ${unlocked ? escapeHtml(cap.summary) : `Se abre el ${formatLongDateEs(cap.unlockDate)}`}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-cocoa/10 flex items-center justify-between text-xs font-bold">
+            <span class="${unlocked ? "text-leaf-dark" : "text-cocoa-muted"}">${formatDateEs(cap.unlockDate)}</span>
+            <span class="${unlocked ? "text-terra-dark" : "text-cocoa-muted"}">
+              ${unlocked ? "Abrir ▸" : "Bloqueado"}
+            </span>
+          </div>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (unlocked) {
+            openModal(cap.id);
+          } else {
+            showToast(`🔒 Aún falta para abrir esta sorpresa. Vuelve el ${formatLongDateEs(cap.unlockDate)}.`);
+          }
+        });
+
+        capsuleGrid.appendChild(btn);
+      });
+
+      const pct = (unlockedCount / capsules.length) * 100;
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${unlockedCount} / ${capsules.length} sorpresas disponibles`;
+    }
+
+    // =========================================================
+    // 5. MODAL & INTERACTIVE CONTENT
+    // =========================================================
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalEmoji = document.getElementById("modalEmoji");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalDate = document.getElementById("modalDate");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalViewBody = document.getElementById("modalViewBody");
+    const modalEditBody = document.getElementById("modalEditBody");
+    const editModeBtn = document.getElementById("editModeBtn");
+
+    function openModal(id) {
+      activeCapsuleId = id;
+      const cap = capsules.find((c) => c.id === id);
+      if (!cap) return;
+
+      modalEmoji.textContent = cap.emoji;
+      modalBadge.textContent = cap.tag;
+      modalDate.textContent = formatLongDateEs(cap.unlockDate);
+      modalTitle.textContent = cap.title;
+
+      // Show Edit button only when Admin mode is active
+      editModeBtn.classList.toggle("hidden", !adminMode);
+
+      // Reset to view mode
+      modalEditBody.classList.add("hidden");
+      modalViewBody.classList.remove("hidden");
+
+      renderModalContent(cap);
+
+      modalOverlay.classList.remove("hidden");
+      modalOverlay.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalOverlay.classList.add("hidden");
+      modalOverlay.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function renderModalContent(cap) {
+      if (cap.type === "voucher") {
+        modalViewBody.innerHTML = `
+          ${formatParagraphs(cap.message)}
+          <div class="mt-4 p-5 rounded-2xl border-2 border-dashed border-terra-dark bg-butter text-center">
+            <div class="text-xs font-extrabold tracking-widest text-terra-dark uppercase mb-1">${escapeHtml(cap.voucherLabel || "★ VALE ESPECIAL")}</div>
+            <div class="font-display text-xl font-bold text-cocoa">${escapeHtml(cap.voucherTitle || cap.title)}</div>
+          </div>
+        `;
+      } else if (cap.type === "song") {
+        modalViewBody.innerHTML = `
+          ${formatParagraphs(cap.message)}
+          <div class="mt-4 p-4 rounded-2xl bg-butter border-2 border-lemon-dark/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-leaf-dark uppercase">🎵 Pista dedicada</div>
+              <div class="font-display text-lg font-bold text-cocoa">${escapeHtml(cap.songTitle || "Nuestra canción")}</div>
+            </div>
+            <a
+              href="${escapeHtml(cap.songUrl || "https://www.youtube.com/")}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sticker-btn shrink-0 text-center px-5 py-2.5 rounded-xl bg-leaf text-white font-bold text-xs uppercase tracking-wider hover:bg-leaf-dark"
+            >
+              Escuchar ↗
+            </a>
+          </div>
+        `;
+      } else if (cap.type === "riddle") {
+        modalViewBody.innerHTML = `
+          <p>Para desbloquear el mensaje secreto del Gato Panzón, responde este mini acertijo:</p>
+          <div class="p-4 rounded-2xl bg-butter border-2 border-lemon-dark/40 font-semibold text-cocoa">
+            "Soy amarillo, ácido por fuera pero dulce para quien me quiere… ¿Quién eres tú en esta historia? (También sirve mi apodo de gatito gordito)."
+          </div>
+          <form id="riddleForm" class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="riddleInput"
+              type="text"
+              placeholder="Escribe tu respuesta aquí..."
+              autocomplete="off"
+              class="flex-1 px-4 py-2.5 rounded-xl border-2 border-cocoa/25 bg-white focus:border-leaf focus:outline-none text-cocoa font-bold"
+            />
+            <button type="submit" class="sticker-btn px-5 py-2.5 rounded-xl bg-lemon text-cocoa font-bold text-sm border-2 border-lemon-dark cursor-pointer">
+              Descubrir ✨
+            </button>
+          </form>
+          <div id="riddleFeedback" class="text-xs font-bold min-h-[16px]"></div>
+          <div id="riddleSecret" class="hidden p-4 rounded-2xl bg-leaf/10 border-2 border-leaf space-y-2 text-cocoa">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-leaf-dark">🎉 ¡Respuesta correcta! Mensaje desbloqueado:</div>
+            ${formatParagraphs(cap.message)}
+          </div>
+        `;
+        document.getElementById("riddleForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ans = document.getElementById("riddleInput").value.trim().toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          const fb = document.getElementById("riddleFeedback");
+          const sec = document.getElementById("riddleSecret");
+          if (ans === "limon" || ans === "gato panzon" || ans === "el limon" || ans === "el gato panzon") {
+            fb.textContent = "";
+            sec.classList.remove("hidden");
+            showToast("💛 ¡Acertaste! Disfruta tu mensaje secreto.");
+          } else {
+            fb.innerHTML = `<span class="text-terra-dark">Casi… pista: escribe "Limón" o "Gato panzón" 🐾</span>`;
+          }
+        });
+      } else if (cap.type === "checklist") {
+        modalViewBody.innerHTML = `
+          ${formatParagraphs(cap.message)}
+          <div id="checklistItems" class="space-y-2 mt-3"></div>
+          <form id="addCheckForm" class="flex gap-2 mt-3">
+            <input
+              id="newCheckInput"
+              type="text"
+              placeholder="Agregar nuevo plan para abril..."
+              class="flex-1 px-3.5 py-2 rounded-xl border-2 border-cocoa/20 bg-white focus:border-leaf focus:outline-none text-sm"
+            />
+            <button type="submit" class="sticker-btn px-4 py-2 rounded-xl bg-leaf text-white font-bold text-xs cursor-pointer">
+              + Añadir
+            </button>
+          </form>
+        `;
+        const items = loadChecklist();
+        const container = document.getElementById("checklistItems");
+
+        function drawChecklist() {
+          container.innerHTML = "";
+          items.forEach((it, idx) => {
+            const row = document.createElement("div");
+            row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition-colors ${
+              it.done ? "bg-leaf/10 border-leaf/50" : "bg-white border-cocoa/15"
+            }`;
+            row.innerHTML = `
+              <label class="flex items-center gap-3 flex-1 cursor-pointer">
+                <input type="checkbox" ${it.done ? "checked" : ""} class="w-4 h-4 accent-[#5C9E64] cursor-pointer" />
+                <span class="text-sm font-semibold ${it.done ? "line-through text-leaf-dark" : "text-cocoa"}">${escapeHtml(it.text)}</span>
+              </label>
+              <button type="button" class="text-xs text-cocoa-muted hover:text-terra-dark px-2 py-1 cursor-pointer" title="Quitar">✕</button>
+            `;
+            row.querySelector("input").addEventListener("change", (e) => {
+              items[idx].done = e.target.checked;
+              saveChecklist(items);
+              drawChecklist();
+            });
+            row.querySelector("button").addEventListener("click", () => {
+              items.splice(idx, 1);
+              saveChecklist(items);
+              drawChecklist();
+            });
+            container.appendChild(row);
+          });
+        }
+        drawChecklist();
+
+        document.getElementById("addCheckForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("newCheckInput");
+          const val = inp.value.trim();
+          if (!val) return;
+          items.push({ id: "c" + Date.now(), text: val, done: false });
+          saveChecklist(items);
+          inp.value = "";
+          drawChecklist();
+        });
+      } else if (cap.type === "finale") {
+        modalViewBody.innerHTML = `
+          <div class="p-4 rounded-2xl bg-lemon-light/60 border-2 border-lemon-dark text-center font-display text-2xl font-bold text-cocoa">
+            🍋 ❤ 🐱 ¡Llegó Abril 2027!
+          </div>
+          ${formatParagraphs(cap.message)}
+        `;
+      } else {
+        modalViewBody.innerHTML = formatParagraphs(cap.message);
+      }
+    }
+    // Close Modal handlers
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("closeModalFooterBtn").addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalOverlay.classList.contains("hidden")) closeModal();
+    });
+
+    // Initialize on load
+    window.addEventListener("load", () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
